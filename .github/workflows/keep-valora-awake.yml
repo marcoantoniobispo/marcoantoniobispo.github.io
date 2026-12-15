@@ -1,0 +1,27 @@
+name: Keep Valora awake
+
+# Streamlit Community Cloud sleeps apps without visitors. Opening the app every
+# 6 hours keeps "Abrir o app" on the portfolio from landing on the sleep screen.
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install a headless browser
+        run: |
+          pip install "playwright==1.*"
+          python -m playwright install --with-deps chromium
+      - name: Open the app
+        run: python .github/scripts/wake_streamlit.py https://valora-ia.streamlit.app/
