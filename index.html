@@ -315,10 +315,10 @@ footer a{color:#e8eee6}
       <span>Marco Bispo</span>
     </a>
     <nav data-a="Seções|Sections">
+      <a href="#demo">Demo</a>
       <a href="#projetos"><span lang="pt">Projetos</span><span lang="en">Projects</span></a>
       <a href="#sobre"><span lang="pt">Sobre</span><span lang="en">About</span></a>
       <a href="#trajetoria"><span lang="pt">Trajetória</span><span lang="en">Career</span></a>
-      <a href="#demo">Demo</a>
       <a href="#contato"><span lang="pt">Contato</span><span lang="en">Contact</span></a>
     </nav>
     <button id="lang" type="button"><span class="lp" aria-hidden="true">PT</span><span class="le" aria-hidden="true">EN</span></button>
@@ -349,6 +349,71 @@ footer a{color:#e8eee6}
       </div>
     </div>
     <div class="route" id="rota" data-a="Etapas do meu trabalho, do dado bruto à produção|Stages of my work, from raw data to production"></div>
+  </div>
+</section>
+
+<section class="band demo" id="demo" aria-labelledby="t-demo">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="t-demo"><span lang="pt">Escreva à mão e o modelo lê</span><span lang="en">Write by hand and the model reads it</span></h2>
+      <p lang="pt">Uma rede neural que treinei do zero roda aqui, no seu navegador, enquanto você desenha. Ela reconhece números, letras maiúsculas e minúsculas e os caracteres do português, como ç, ã e é.</p>
+      <p lang="en">A neural network I trained from scratch runs right here in your browser while you draw. It recognises digits and upper and lower case letters, and in Portuguese mode also ç, ã, é and the other accented letters.</p>
+    </div>
+    <div class="console">
+    <div class="ctop">
+      <p class="how" lang="pt">Use as linhas como num caderno. Em letras que só mudam de tamanho, como c/C, o/O, s/S e x/X, a altura decide a caixa: até a linha tracejada é minúscula, acima dela é maiúscula. Em p, y e j, quem decide é passar da linha de base.</p>
+      <p class="how" lang="en">Use the lines like a notebook. For letters that only change in size, such as c/C, o/O, s/S and x/X, height decides the case: up to the dashed line is lower case, above it is a capital. For p, y and j, dropping below the baseline decides.</p>
+      <div class="tools">
+        <button type="button" id="undo"><span lang="pt">Desfazer traço</span><span lang="en">Undo stroke</span><kbd>Ctrl+Z</kbd></button>
+        <button type="button" id="clear"><span lang="pt">Limpar</span><span lang="en">Clear</span><kbd>Esc</kbd></button>
+        <span class="status" id="mstatus"><span lang="pt">Carregando o modelo…</span><span lang="en">Loading the model…</span></span>
+      </div>
+    </div>
+    <div class="lab">
+      <div class="padcol">
+        <div class="board" id="board" data-a="Quadro de desenho: desenhe um caractere com o mouse ou o dedo|Drawing board: draw a character with your mouse or finger">
+          <div class="gl" style="top:20%"><small lang="pt">topo das maiúsculas</small><small lang="en">capital height</small></div>
+          <div class="gl mid" style="top:46%"><small lang="pt">topo das minúsculas</small><small lang="en">lower case height</small></div>
+          <div class="gl base" style="top:72%"><small lang="pt">linha de base</small><small lang="en">baseline</small></div>
+          <canvas id="ink"></canvas>
+          <div class="hint" id="hint">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 8l10 10L18 40H8V30z"/><path d="M26 12l10 10"/></svg>
+            <strong lang="pt">Desenhe aqui</strong><strong lang="en">Draw here</strong>
+            <span lang="pt">Uma letra ou número por vez, como num caderno</span><span lang="en">One letter or digit at a time, like in a notebook</span>
+          </div>
+          <div class="tip" id="tip" hidden><b id="tipc"></b><span id="tipp"></span></div>
+          <div class="case-note" id="casenote" aria-live="polite" hidden></div>
+        </div>
+      </div>
+      <div class="probs">
+        <div class="verdict empty" id="verdict" aria-live="polite">
+          <span class="big" id="vchar">?</span>
+          <div><strong id="vtext"></strong><small id="vsub"></small></div>
+        </div>
+        <h4><span lang="pt">Números</span><span lang="en">Digits</span></h4><div class="keys k10" id="kd"></div>
+        <h4><span lang="pt">Maiúsculas</span><span lang="en">Upper case</span></h4><div class="keys k13" id="ku"></div>
+        <h4><span lang="pt">Minúsculas</span><span lang="en">Lower case</span></h4><div class="keys k13" id="kl"></div>
+        <h4 lang="pt">Português</h4><div class="keys k12" id="kp" lang="pt"></div>
+        <p class="how" lang="en">Switch the site to Portuguese (PT, top right) and the same model also reads ç, ã, é and the other accented letters.</p>
+      </div>
+    </div>
+    <div class="brain">
+      <h4><span lang="pt">Dentro do modelo, ao vivo</span><span lang="en">Inside the model, live</span></h4>
+      <p lang="pt">Cada quadradinho é um filtro da rede: quanto mais azul, mais ele acendeu. As linhas da direita ligam os neurônios que mais pesaram na resposta.</p>
+      <p lang="en">Each small square is one of the network's filters: the bluer, the more it fired. The lines on the right link the neurons that weighed most in the answer.</p>
+      <div class="bcv"><canvas id="brain" aria-hidden="true"></canvas></div>
+    </div>
+    </div>
+    <div class="mstats" id="mstats">
+      <div><b id="s-acc">—</b><span lang="pt">acerto no teste, 86 classes</span><span lang="en">test accuracy, 62 classes in English</span></div>
+      <div><b id="s-top3">—</b><span lang="pt">acerto entre as 3 primeiras opções</span><span lang="en">correct within the top 3</span></div>
+      <div><b id="s-size">—</b><span lang="pt">modelo int8, 86 classes</span><span lang="en">int8 model: 62 classes in English, 86 in Portuguese</span></div>
+      <div><b id="s-ms">—</b><span lang="pt">por previsão no seu aparelho</span><span lang="en">per prediction on your device</span></div>
+      <div class="mlinks">
+        <a href="https://github.com/marcoantoniobispo/marcoantoniobispo.github.io/blob/main/ml/handwriting_pt.ipynb" target="_blank" rel="noopener"><span lang="pt">Notebook de ponta a ponta</span><span lang="en">End-to-end notebook</span></a>
+        <a href="https://github.com/marcoantoniobispo/marcoantoniobispo.github.io/blob/main/demo/infer.js" target="_blank" rel="noopener"><span lang="pt">Motor de inferência em JS puro</span><span lang="en">Plain JS inference engine</span></a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -509,71 +574,6 @@ footer a{color:#e8eee6}
         <ul lang="en"><li>Electrical Engineering</li><li>Mathematics</li></ul>
       </li>
     </ol>
-  </div>
-</section>
-
-<section class="band demo" id="demo" aria-labelledby="t-demo">
-  <div class="wrap">
-    <div class="head">
-      <h2 id="t-demo"><span lang="pt">Escreva à mão e o modelo lê</span><span lang="en">Write by hand and the model reads it</span></h2>
-      <p lang="pt">Uma rede neural que treinei do zero roda aqui, no seu navegador, enquanto você desenha. Ela reconhece números, letras maiúsculas e minúsculas e os caracteres do português, como ç, ã e é.</p>
-      <p lang="en">A neural network I trained from scratch runs right here in your browser while you draw. It recognises digits and upper and lower case letters, and in Portuguese mode also ç, ã, é and the other accented letters.</p>
-    </div>
-    <div class="console">
-    <div class="ctop">
-      <p class="how" lang="pt">Use as linhas como num caderno. Em letras que só mudam de tamanho, como c/C, o/O, s/S e x/X, a altura decide a caixa: até a linha tracejada é minúscula, acima dela é maiúscula. Em p, y e j, quem decide é passar da linha de base.</p>
-      <p class="how" lang="en">Use the lines like a notebook. For letters that only change in size, such as c/C, o/O, s/S and x/X, height decides the case: up to the dashed line is lower case, above it is a capital. For p, y and j, dropping below the baseline decides.</p>
-      <div class="tools">
-        <button type="button" id="undo"><span lang="pt">Desfazer traço</span><span lang="en">Undo stroke</span><kbd>Ctrl+Z</kbd></button>
-        <button type="button" id="clear"><span lang="pt">Limpar</span><span lang="en">Clear</span><kbd>Esc</kbd></button>
-        <span class="status" id="mstatus"><span lang="pt">Carregando o modelo…</span><span lang="en">Loading the model…</span></span>
-      </div>
-    </div>
-    <div class="lab">
-      <div class="padcol">
-        <div class="board" id="board" data-a="Quadro de desenho: desenhe um caractere com o mouse ou o dedo|Drawing board: draw a character with your mouse or finger">
-          <div class="gl" style="top:20%"><small lang="pt">topo das maiúsculas</small><small lang="en">capital height</small></div>
-          <div class="gl mid" style="top:46%"><small lang="pt">topo das minúsculas</small><small lang="en">lower case height</small></div>
-          <div class="gl base" style="top:72%"><small lang="pt">linha de base</small><small lang="en">baseline</small></div>
-          <canvas id="ink"></canvas>
-          <div class="hint" id="hint">
-            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 8l10 10L18 40H8V30z"/><path d="M26 12l10 10"/></svg>
-            <strong lang="pt">Desenhe aqui</strong><strong lang="en">Draw here</strong>
-            <span lang="pt">Uma letra ou número por vez, como num caderno</span><span lang="en">One letter or digit at a time, like in a notebook</span>
-          </div>
-          <div class="tip" id="tip" hidden><b id="tipc"></b><span id="tipp"></span></div>
-          <div class="case-note" id="casenote" aria-live="polite" hidden></div>
-        </div>
-      </div>
-      <div class="probs">
-        <div class="verdict empty" id="verdict" aria-live="polite">
-          <span class="big" id="vchar">?</span>
-          <div><strong id="vtext"></strong><small id="vsub"></small></div>
-        </div>
-        <h4><span lang="pt">Números</span><span lang="en">Digits</span></h4><div class="keys k10" id="kd"></div>
-        <h4><span lang="pt">Maiúsculas</span><span lang="en">Upper case</span></h4><div class="keys k13" id="ku"></div>
-        <h4><span lang="pt">Minúsculas</span><span lang="en">Lower case</span></h4><div class="keys k13" id="kl"></div>
-        <h4 lang="pt">Português</h4><div class="keys k12" id="kp" lang="pt"></div>
-        <p class="how" lang="en">Switch the site to Portuguese (PT, top right) and the same model also reads ç, ã, é and the other accented letters.</p>
-      </div>
-    </div>
-    <div class="brain">
-      <h4><span lang="pt">Dentro do modelo, ao vivo</span><span lang="en">Inside the model, live</span></h4>
-      <p lang="pt">Cada quadradinho é um filtro da rede: quanto mais azul, mais ele acendeu. As linhas da direita ligam os neurônios que mais pesaram na resposta.</p>
-      <p lang="en">Each small square is one of the network's filters: the bluer, the more it fired. The lines on the right link the neurons that weighed most in the answer.</p>
-      <div class="bcv"><canvas id="brain" aria-hidden="true"></canvas></div>
-    </div>
-    </div>
-    <div class="mstats" id="mstats">
-      <div><b id="s-acc">—</b><span lang="pt">acerto no teste, 86 classes</span><span lang="en">test accuracy, 62 classes in English</span></div>
-      <div><b id="s-top3">—</b><span lang="pt">acerto entre as 3 primeiras opções</span><span lang="en">correct within the top 3</span></div>
-      <div><b id="s-size">—</b><span lang="pt">modelo int8, 86 classes</span><span lang="en">int8 model: 62 classes in English, 86 in Portuguese</span></div>
-      <div><b id="s-ms">—</b><span lang="pt">por previsão no seu aparelho</span><span lang="en">per prediction on your device</span></div>
-      <div class="mlinks">
-        <a href="https://github.com/marcoantoniobispo/marcoantoniobispo.github.io/blob/main/ml/handwriting_pt.ipynb" target="_blank" rel="noopener"><span lang="pt">Notebook de ponta a ponta</span><span lang="en">End-to-end notebook</span></a>
-        <a href="https://github.com/marcoantoniobispo/marcoantoniobispo.github.io/blob/main/demo/infer.js" target="_blank" rel="noopener"><span lang="pt">Motor de inferência em JS puro</span><span lang="en">Plain JS inference engine</span></a>
-      </div>
-    </div>
   </div>
 </section>
 
