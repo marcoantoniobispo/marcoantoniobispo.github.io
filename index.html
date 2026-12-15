@@ -45,9 +45,11 @@ header .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px)
 nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
 nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;color:var(--soft)}
 nav a:hover{color:var(--ink);background:var(--sea)}
-#lang{flex:none;min-width:48px;min-height:44px;padding:0 12px;border-radius:999px;border:2px solid var(--ink);background:var(--panel);color:var(--ink);font:800 14px system-ui,"Segoe UI",sans-serif;cursor:pointer}
-html[data-lang=en] #lang .to-en,html:not([data-lang=en]) #lang .to-pt{display:none}
-#lang:hover{background:var(--acc);border-color:var(--acc);color:var(--land)}
+#lang{flex:none;display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:3px;border-radius:999px;border:2px solid var(--ink);background:var(--panel);color:var(--soft);font:800 13px system-ui,"Segoe UI",sans-serif;cursor:pointer}
+#lang span{display:grid;place-items:center;min-width:34px;height:32px;padding:0 6px;border-radius:999px;transition:background .15s,color .15s}
+html:not([data-lang=en]) #lang .lp,html[data-lang=en] #lang .le{background:var(--ink);color:var(--land)}
+#lang:hover{border-color:var(--acc)}
+#lang:hover span{color:var(--acc)}
 
 /* hero */
 .hero{position:relative;background:var(--sea);overflow:hidden;border-bottom:1px solid var(--rule)}
@@ -161,8 +163,8 @@ footer a{color:#e8eee6}
 .ctop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:12px clamp(14px,2vw,20px);background:var(--panel);border-bottom:2px solid var(--ink)}
 .ctop .how{margin:0;flex:1 1 420px;font-size:14px;line-height:1.45;max-width:78ch}
 .lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0;align-items:stretch}
-.padcol{display:flex;flex-direction:column}
-.board{position:relative;flex:1;min-height:380px;width:100%;background:var(--land);border-right:2px solid var(--ink);touch-action:none;cursor:crosshair;color:var(--ink);overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:contain}
+.padcol{position:relative;min-height:400px}
+.board{position:absolute;inset:0;background:var(--land);border-right:2px solid var(--ink);touch-action:none;cursor:crosshair;color:var(--ink);overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:contain}
 .board canvas{position:absolute;inset:0;width:100%;height:100%}
 .gl{position:absolute;left:0;right:0;height:0;border-top:2px solid color-mix(in srgb,var(--brown) 35%,transparent);pointer-events:none}
 .gl.mid{border-top-style:dashed}
@@ -182,14 +184,16 @@ footer a{color:#e8eee6}
 .tools kbd{font:600 12px system-ui,sans-serif;color:var(--soft);margin-left:4px}
 .status{font-size:14px;color:var(--soft)}
 .how{margin-top:12px;font-size:15px;color:var(--soft);max-width:56ch}
-.verdict{display:flex;align-items:center;gap:18px;min-height:96px;margin-bottom:8px}
+.verdict{display:flex;align-items:center;gap:18px;height:100px;margin-bottom:4px;overflow:hidden}
+.verdict>div{min-width:0}
+.verdict strong,.verdict small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .verdict .big{flex:none;width:88px;height:88px;display:grid;place-items:center;border-radius:16px;background:var(--acc);color:var(--land);font-size:56px;font-weight:800;line-height:1}
 .verdict.empty .big{background:var(--sea);color:var(--soft)}
 .verdict.live .big{background:var(--land);color:var(--acc);box-shadow:inset 0 0 0 3px var(--acc)}
 .tip.live{background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 2px var(--acc),0 6px 16px -6px #0007}
-.verdict strong{display:block;font-size:20px;line-height:1.25}
+.verdict strong{font-size:20px;line-height:1.25}
 .verdict small{color:var(--soft);font-size:15px}
-.case-note{font-size:14px;background:var(--sea);border-radius:10px;padding:8px 12px;margin-bottom:6px}
+.case-note{position:absolute;left:10px;right:10px;top:10px;z-index:2;pointer-events:none;font-size:14px;font-weight:600;background:var(--sea);color:var(--ink);border-radius:10px;padding:7px 12px}
 .probs h4{font-size:14px;color:var(--brown);margin:14px 0 6px}
 .keys{display:grid;gap:4px}
 .k10{grid-template-columns:repeat(10,minmax(0,1fr))}
@@ -257,7 +261,8 @@ footer a{color:#e8eee6}
   .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0}
   .route{min-height:560px}
   .card.feat,.about,.contact .wrap,.lab{grid-template-columns:minmax(0,1fr)}
-  .board{flex:none;aspect-ratio:1;min-height:0;border-right:0;border-bottom:2px solid var(--ink)}
+  .padcol{min-height:0}
+  .board{position:relative;inset:auto;width:100%;aspect-ratio:1;border-right:0;border-bottom:2px solid var(--ink)}
   .mstats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .steps>li{grid-template-columns:minmax(0,1fr)}
 }
@@ -271,6 +276,24 @@ footer a{color:#e8eee6}
   .keys{gap:3px}
   .stages{grid-template-columns:minmax(0,1fr)}
   .verdict .big{width:72px;height:72px;font-size:44px}
+  /* menu: scrolls sideways, fades at the edge to show there is more, never pushes the language switch off screen */
+  nav{min-width:0;flex:1 1 auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
+  nav::-webkit-scrollbar{display:none}
+  /* the route map is decoration: on a phone the card already says it all */
+  .route,.key{display:none}
+  .hero .wrap{padding-block:20px 28px}
+  /* board a bit wider than tall, so the board and the result fit on one screen */
+  .board{aspect-ratio:5/4}
+  .hint span{display:none}
+  .brand{min-height:44px}
+  .ctop{padding:10px 12px;gap:8px}
+  .ctop .how{flex-basis:100%;font-size:13px}
+  .tools{width:100%}
+  .tools .status{flex-basis:100%;font-size:13px}
+  .probs{padding:12px 12px 14px}
+  .studies{gap:8px}
+  .studies a{padding:10px 14px}
+  footer a{min-height:44px;display:inline-flex;align-items:center}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.route path{animation:none}.pk i,.gauge i{transition:none}}
 </style>
@@ -292,7 +315,7 @@ footer a{color:#e8eee6}
       <a href="#estudos"><span lang="pt">Estudos</span><span lang="en">Studies</span></a>
       <a href="#contato"><span lang="pt">Contato</span><span lang="en">Contact</span></a>
     </nav>
-    <button id="lang" type="button"><span class="to-en">EN</span><span class="to-pt">PT</span></button>
+    <button id="lang" type="button"><span class="lp" aria-hidden="true">PT</span><span class="le" aria-hidden="true">EN</span></button>
   </div>
 </header>
 
@@ -366,6 +389,7 @@ footer a{color:#e8eee6}
             <span lang="pt">Uma letra ou número por vez, como num caderno</span><span lang="en">One letter or digit at a time, like in a notebook</span>
           </div>
           <div class="tip" id="tip" hidden><b id="tipc"></b><span id="tipp"></span></div>
+          <div class="case-note" id="casenote" aria-live="polite" hidden></div>
         </div>
       </div>
       <div class="probs">
@@ -373,7 +397,6 @@ footer a{color:#e8eee6}
           <span class="big" id="vchar">?</span>
           <div><strong id="vtext"></strong><small id="vsub"></small></div>
         </div>
-        <div class="case-note" id="casenote" hidden></div>
         <h4><span lang="pt">Números</span><span lang="en">Digits</span></h4><div class="keys k10" id="kd"></div>
         <h4><span lang="pt">Maiúsculas</span><span lang="en">Upper case</span></h4><div class="keys k13" id="ku"></div>
         <h4><span lang="pt">Minúsculas</span><span lang="en">Lower case</span></h4><div class="keys k13" id="kl"></div>
@@ -661,12 +684,16 @@ footer a{color:#e8eee6}
     const pt = l === 'pt', idx = pt ? 0 : 1;
     root.dataset.lang = l;
     root.lang = pt ? 'pt-BR' : 'en';
-    btn.setAttribute('aria-label', pt ? 'Switch to English' : 'Mudar para português');
+    btn.setAttribute('aria-label', pt ? 'Idioma: português. Switch to English' : 'Language: English. Mudar para português');
     for (const e of document.querySelectorAll('[data-a]')) e.setAttribute('aria-label', e.dataset.a.split('|')[idx]);
     for (const e of document.querySelectorAll('[data-alt]')) e.alt = e.dataset.alt.split('|')[idx];
     document.dispatchEvent(new Event('langchange'));
   };
-  btn.addEventListener('click', () => setLang(root.dataset.lang === 'pt' ? 'en' : 'pt'));
+  btn.addEventListener('click', () => {
+    const l = root.dataset.lang === 'pt' ? 'en' : 'pt';
+    setLang(l);
+    history.replaceState(null, '', l === 'en' ? '#en' : location.pathname + location.search);   // reload or share keeps the language
+  });
   setLang(root.dataset.lang === 'en' ? 'en' : 'pt');
 }
 </script>
@@ -801,6 +828,9 @@ footer a{color:#e8eee6}
       decided[upper ? up : lo] = upper ? 'x-up' : 'x-low';
     };
     for (const pr of caseX) merge(pr, upperX);
+    // digits are written at full height: a round shape that stays under the dashed line is an o, not a zero
+    const z = classes.indexOf('0'), o = classes.indexOf('o');
+    if (!upperX && z >= 0 && o >= 0) { p[o] += p[z]; p[z] = 0; decided[o] = 'x-low'; }
     for (const pr of caseD) { merge(pr, !lowerD); decided[classes.indexOf(lowerD ? pr[0] : pr[1])] = lowerD ? 'd-low' : 'd-up'; }
     return { p, decided };
   };
@@ -1093,35 +1123,44 @@ footer a{color:#e8eee6}
     if (mt.accuracy_case_rule) $('s-acc').textContent = f(mt.accuracy_case_rule);
     if (mt.top3) $('s-top3').textContent = f(mt.top3);
   };
-  try {
-    worker = new Worker('demo/worker.js');
-    worker.onmessage = e => {
-      const m = e.data;
-      if (m.type === 'ready') {
-        ready = true;
-        meta = m.meta;
-        if (meta.classes) classes = meta.classes;
-        caseX = meta.case_xheight || []; caseD = meta.case_descender || [];
-        buildKeys();
-        $('s-size').textContent = Math.round(meta.bytes / 1024) + ' KB';
-        stats();
-        status(T('Modelo pronto, rodando no seu navegador', 'Model ready, running in your browser'));
-        render();
-        if (strokes.length) schedule();
-      } else if (m.type === 'pred') {
-        busy = false;
-        times.push(m.ms); if (times.length > 30) times.shift();
-        $('s-ms').textContent = fmtMs(times.reduce((a, b) => a + b, 0) / times.length);
-        if (strokes.length) { raw = m.probs; last = applyCase(raw); render(); if (m.acts) brainUpdate(sentInput, m.acts, m.trees); }
-        if (pending) { pending = false; send(); }
-      } else if (m.type === 'error') {
-        status(T('Não foi possível carregar o modelo.', 'Could not load the model.'));
-      }
-    };
-    worker.onerror = () => status(T('Não foi possível carregar o modelo.', 'Could not load the model.'));
-  } catch (err) {
-    status(T('Seu navegador bloqueou o modelo.', 'Your browser blocked the model.'));
-  }
+  // the model (~350 KB) only downloads when the demo comes near the screen, or on the first touch
+  const boot = () => {
+    if (worker) return;
+    try {
+      worker = new Worker('demo/worker.js');
+      worker.onmessage = e => {
+        const m = e.data;
+        if (m.type === 'ready') {
+          ready = true;
+          meta = m.meta;
+          if (meta.classes) classes = meta.classes;
+          caseX = meta.case_xheight || []; caseD = meta.case_descender || [];
+          buildKeys();
+          $('s-size').textContent = Math.round(meta.bytes / 1024) + ' KB';
+          stats();
+          status(T('Modelo pronto, rodando no seu navegador', 'Model ready, running in your browser'));
+          render();
+          if (strokes.length) schedule();
+        } else if (m.type === 'pred') {
+          busy = false;
+          times.push(m.ms); if (times.length > 30) times.shift();
+          $('s-ms').textContent = fmtMs(times.reduce((a, b) => a + b, 0) / times.length);
+          if (strokes.length) { raw = m.probs; last = applyCase(raw); render(); if (m.acts) brainUpdate(sentInput, m.acts, m.trees); }
+          if (pending) { pending = false; send(); }
+        } else if (m.type === 'error') {
+          status(T('Não foi possível carregar o modelo.', 'Could not load the model.'));
+        }
+      };
+      worker.onerror = () => status(T('Não foi possível carregar o modelo.', 'Could not load the model.'));
+    } catch (err) {
+      status(T('Seu navegador bloqueou o modelo.', 'Your browser blocked the model.'));
+    }
+  };
+  if ('IntersectionObserver' in window) {
+    const near = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { near.disconnect(); boot(); } }, { rootMargin: '900px 0px' });
+    near.observe(board);
+  } else boot();
+  board.addEventListener('pointerdown', boot, { once: true });
 
   // --- input ---
   const pos = e => {
