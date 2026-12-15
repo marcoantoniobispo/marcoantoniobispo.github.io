@@ -268,23 +268,30 @@ footer a{color:#e8eee6}
 }
 @media(max-width:600px){
   header .wrap{gap:8px}
-  nav a{padding:10px 7px;font-size:15px}
-  .brand span{display:none}
   .grid,.focus,.stack,.studies{grid-template-columns:minmax(0,1fr)}
   .pin div{max-width:150px}
   .pk{height:34px;font-size:13px;border-radius:5px}
   .keys{gap:3px}
   .stages{grid-template-columns:minmax(0,1fr)}
   .verdict .big{width:72px;height:72px;font-size:44px}
-  /* menu: scrolls sideways, fades at the edge to show there is more, never pushes the language switch off screen */
-  nav{min-width:0;flex:1 1 auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
+  /* header on phones: name and language on the first row, the whole menu on the second; not sticky, so it costs no reading space */
+  header{position:static}
+  header .wrap{flex-wrap:wrap;row-gap:2px;padding-block:8px 4px}
+  #lang{margin-left:auto}
+  nav{order:3;flex:1 1 100%;margin-left:0;justify-content:space-between;gap:0;scrollbar-width:none}
   nav::-webkit-scrollbar{display:none}
+  nav a{padding:10px 6px;font-size:15px}
   /* the route map is decoration: on a phone the card already says it all */
   .route,.key{display:none}
   .hero .wrap{padding-block:20px 28px}
   /* board a bit wider than tall, so the board and the result fit on one screen */
   .board{aspect-ratio:5/4}
   .hint span{display:none}
+  /* shorter page on phones: focus areas as titles only, the Valora diagram repeats what the card already says */
+  .focus{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
+  .focus p{display:none}
+  .focus h3{font-size:15px;line-height:1.3}
+  .flow{display:none}
   .brand{min-height:44px}
   .ctop{padding:10px 12px;gap:8px}
   .ctop .how{flex-basis:100%;font-size:13px}
@@ -308,11 +315,10 @@ footer a{color:#e8eee6}
       <span>Marco Bispo</span>
     </a>
     <nav data-a="Seções|Sections">
-      <a href="#demo">Demo</a>
       <a href="#projetos"><span lang="pt">Projetos</span><span lang="en">Projects</span></a>
       <a href="#sobre"><span lang="pt">Sobre</span><span lang="en">About</span></a>
       <a href="#trajetoria"><span lang="pt">Trajetória</span><span lang="en">Career</span></a>
-      <a href="#estudos"><span lang="pt">Estudos</span><span lang="en">Studies</span></a>
+      <a href="#demo">Demo</a>
       <a href="#contato"><span lang="pt">Contato</span><span lang="en">Contact</span></a>
     </nav>
     <button id="lang" type="button"><span class="lp" aria-hidden="true">PT</span><span class="le" aria-hidden="true">EN</span></button>
@@ -330,8 +336,8 @@ footer a{color:#e8eee6}
       </div>
       <h1 id="nome">Marco Bispo</h1>
       <p class="role">Data Scientist &amp; ML Engineer</p>
-      <p class="lead" lang="pt">Construo pipelines de machine learning, automações inteligentes e modelos estatísticos, da análise exploratória até a produção. Trabalho com times globais em projetos para a Embraer e a AB InBev.</p>
-      <p class="lead" lang="en">I build machine learning pipelines, intelligent automations and statistical models, from exploratory analysis to production. I work with global teams on projects for Embraer and AB InBev.</p>
+      <p class="lead" lang="pt">Construo soluções de machine learning do dado bruto à produção. Trabalhei em projetos para a Embraer e a AB InBev, com modelos de propensão, pipelines e CI/CD.</p>
+      <p class="lead" lang="en">I build machine learning solutions from raw data to production. I have worked on projects for Embraer and AB InBev, with propensity models, pipelines and CI/CD.</p>
       <div class="cta">
         <a class="btn main" href="#projetos"><span lang="pt">Ver projetos</span><span lang="en">See projects</span></a>
         <a class="btn" href="https://www.linkedin.com/in/marco-bispo-b66274150" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.84-2.05 3.78-2.05C20.6 8.65 21 11.3 21 14.7V21h-4v-5.6c0-1.34-.03-3.06-1.86-3.06-1.87 0-2.15 1.46-2.15 2.96V21H9z"/></svg>LinkedIn</a>
@@ -356,71 +362,6 @@ footer a{color:#e8eee6}
     <div lang="en"><h3>Explainable AI and LLM agents</h3><p>SHAP to explain every prediction, and agents that call models through tool calling instead of guessing.</p></div>
     <div lang="pt"><h3>Estatística e análise aplicada</h3><p>Séries temporais, análise geoespacial para o agronegócio, detecção de anomalias e Indústria 4.0.</p></div>
     <div lang="en"><h3>Applied statistics and analysis</h3><p>Time series, geospatial analysis for agribusiness, anomaly detection and Industry 4.0.</p></div>
-  </div>
-</section>
-
-<section class="band demo" id="demo" aria-labelledby="t-demo">
-  <div class="wrap">
-    <div class="head">
-      <h2 id="t-demo"><span lang="pt">Escreva à mão e o modelo lê</span><span lang="en">Write by hand and the model reads it</span></h2>
-      <p lang="pt">Uma rede neural que treinei do zero roda aqui, no seu navegador, enquanto você desenha. Ela reconhece números, letras maiúsculas e minúsculas e os caracteres do português, como ç, ã e é.</p>
-      <p lang="en">A neural network I trained from scratch runs right here in your browser while you draw. It recognises digits and upper and lower case letters, and in Portuguese mode also ç, ã, é and the other accented letters.</p>
-    </div>
-    <div class="console">
-    <div class="ctop">
-      <p class="how" lang="pt">Use as linhas como num caderno. Em letras que só mudam de tamanho, como c/C, o/O, s/S e x/X, a altura decide a caixa: até a linha tracejada é minúscula, acima dela é maiúscula. Em p, y e j, quem decide é passar da linha de base.</p>
-      <p class="how" lang="en">Use the lines like a notebook. For letters that only change in size, such as c/C, o/O, s/S and x/X, height decides the case: up to the dashed line is lower case, above it is a capital. For p, y and j, dropping below the baseline decides.</p>
-      <div class="tools">
-        <button type="button" id="undo"><span lang="pt">Desfazer traço</span><span lang="en">Undo stroke</span><kbd>Ctrl+Z</kbd></button>
-        <button type="button" id="clear"><span lang="pt">Limpar</span><span lang="en">Clear</span><kbd>Esc</kbd></button>
-        <span class="status" id="mstatus"><span lang="pt">Carregando o modelo…</span><span lang="en">Loading the model…</span></span>
-      </div>
-    </div>
-    <div class="lab">
-      <div class="padcol">
-        <div class="board" id="board" data-a="Quadro de desenho: desenhe um caractere com o mouse ou o dedo|Drawing board: draw a character with your mouse or finger">
-          <div class="gl" style="top:20%"><small lang="pt">topo das maiúsculas</small><small lang="en">capital height</small></div>
-          <div class="gl mid" style="top:46%"><small lang="pt">topo das minúsculas</small><small lang="en">lower case height</small></div>
-          <div class="gl base" style="top:72%"><small lang="pt">linha de base</small><small lang="en">baseline</small></div>
-          <canvas id="ink"></canvas>
-          <div class="hint" id="hint">
-            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 8l10 10L18 40H8V30z"/><path d="M26 12l10 10"/></svg>
-            <strong lang="pt">Desenhe aqui</strong><strong lang="en">Draw here</strong>
-            <span lang="pt">Uma letra ou número por vez, como num caderno</span><span lang="en">One letter or digit at a time, like in a notebook</span>
-          </div>
-          <div class="tip" id="tip" hidden><b id="tipc"></b><span id="tipp"></span></div>
-          <div class="case-note" id="casenote" aria-live="polite" hidden></div>
-        </div>
-      </div>
-      <div class="probs">
-        <div class="verdict empty" id="verdict" aria-live="polite">
-          <span class="big" id="vchar">?</span>
-          <div><strong id="vtext"></strong><small id="vsub"></small></div>
-        </div>
-        <h4><span lang="pt">Números</span><span lang="en">Digits</span></h4><div class="keys k10" id="kd"></div>
-        <h4><span lang="pt">Maiúsculas</span><span lang="en">Upper case</span></h4><div class="keys k13" id="ku"></div>
-        <h4><span lang="pt">Minúsculas</span><span lang="en">Lower case</span></h4><div class="keys k13" id="kl"></div>
-        <h4 lang="pt">Português</h4><div class="keys k12" id="kp" lang="pt"></div>
-        <p class="how" lang="en">Switch the site to Portuguese (PT, top right) and the same model also reads ç, ã, é and the other accented letters.</p>
-      </div>
-    </div>
-    <div class="brain">
-      <h4><span lang="pt">Dentro do modelo, ao vivo</span><span lang="en">Inside the model, live</span></h4>
-      <p lang="pt">Cada quadradinho é um filtro da rede: quanto mais azul, mais ele acendeu. As linhas da direita ligam os neurônios que mais pesaram na resposta.</p>
-      <p lang="en">Each small square is one of the network's filters: the bluer, the more it fired. The lines on the right link the neurons that weighed most in the answer.</p>
-      <div class="bcv"><canvas id="brain" aria-hidden="true"></canvas></div>
-    </div>
-    </div>
-    <div class="mstats" id="mstats">
-      <div><b id="s-acc">—</b><span lang="pt">acerto no conjunto de teste</span><span lang="en">accuracy on the test set</span></div>
-      <div><b id="s-top3">—</b><span lang="pt">acerto entre as 3 primeiras opções</span><span lang="en">correct within the top 3</span></div>
-      <div><b id="s-size">—</b><span lang="pt">modelo int8, 86 classes</span><span lang="en">int8 model: 62 classes in English, 86 in Portuguese</span></div>
-      <div><b id="s-ms">—</b><span lang="pt">por previsão no seu aparelho</span><span lang="en">per prediction on your device</span></div>
-      <div class="mlinks">
-        <a href="https://github.com/marcoantoniobispo/marcoantoniobispo.github.io/blob/main/ml/handwriting_pt.ipynb" target="_blank" rel="noopener"><span lang="pt">Notebook de ponta a ponta</span><span lang="en">End-to-end notebook</span></a>
-        <a href="https://github.com/marcoantoniobispo/marcoantoniobispo.github.io/blob/main/demo/infer.js" target="_blank" rel="noopener"><span lang="pt">Motor de inferência em JS puro</span><span lang="en">Plain JS inference engine</span></a>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -529,8 +470,8 @@ footer a{color:#e8eee6}
       <h2 id="t-sobre"><span lang="pt">Engenharia, matemática e dados a serviço do negócio</span><span lang="en">Engineering, math and data in service of the business</span></h2>
       <p lang="pt">Venho da <strong>Engenharia Elétrica e da Matemática</strong>, e foi esse fundamento que me levou para a ciência de dados: gosto de entender o modelo por dentro, não só de rodá-lo.</p>
       <p lang="en">My background is in <strong>Electrical Engineering and Mathematics</strong>, and that foundation is what led me to data science: I like to understand a model from the inside, not just run it.</p>
-      <p lang="pt">Na <strong>Embraer</strong> trabalho com machine learning, pipelines, integrações e analytics em escala global. Na <strong>AB InBev</strong> desenvolvi modelos de afinidade e propensão com CI/CD, Databricks e Azure DevOps.</p>
-      <p lang="en">At <strong>Embraer</strong> I work on machine learning, pipelines, integrations and analytics at a global scale. At <strong>AB InBev</strong> I built affinity and propensity models with CI/CD, Databricks and Azure DevOps.</p>
+      <p lang="pt">Na <strong>Embraer</strong>, trabalhei com machine learning, pipelines, integrações e analytics em escala global. Na <strong>AB InBev</strong> desenvolvi modelos de afinidade e propensão com CI/CD, Databricks e Azure DevOps.</p>
+      <p lang="en">At <strong>Embraer</strong> I worked on machine learning, pipelines, integrations and analytics at a global scale. At <strong>AB InBev</strong> I built affinity and propensity models with CI/CD, Databricks and Azure DevOps.</p>
       <p lang="pt">Também atuei com análise geoespacial e séries temporais para o agronegócio, automação em Python (RPA) e analytics para a Indústria 4.0. Estou acostumado a times globais e metodologias ágeis.</p>
       <p lang="en">I have also worked on geospatial and time series analysis for agribusiness, Python automation (RPA) and Industry 4.0 analytics. I am used to working with global teams and agile methods.</p>
     </div>
@@ -549,8 +490,13 @@ footer a{color:#e8eee6}
       </li>
       <li>
         <div><div class="co">AB InBev</div><div class="area"><span lang="pt">Ciência de dados · modelos comerciais</span><span lang="en">Data science · commercial models</span></div></div>
-        <ul lang="pt"><li>Modelos de afinidade e propensão</li><li>CI/CD de modelos com Azure DevOps</li><li>Processamento e treino em Databricks</li></ul>
-        <ul lang="en"><li>Affinity and propensity models</li><li>Model CI/CD with Azure DevOps</li><li>Processing and training on Databricks</li></ul>
+        <ul lang="pt"><li>Modelo de propensão para priorizar o call center, com Feature Store, MLflow e testes</li><li>Modelos de afinidade e propensão</li><li>CI/CD de modelos com Azure DevOps</li><li>Processamento e treino em Databricks</li></ul>
+        <ul lang="en"><li>Propensity model to prioritise call centre outreach, with a Feature Store, MLflow and tests</li><li>Affinity and propensity models</li><li>Model CI/CD with Azure DevOps</li><li>Processing and training on Databricks</li></ul>
+      </li>
+      <li>
+        <div><div class="co">Volkswagen</div><div class="area"><span lang="pt">Estágio</span><span lang="en">Internship</span></div></div>
+        <ul lang="pt"><li>Projeto com economia de cerca de R$ 200 mil por ano</li></ul>
+        <ul lang="en"><li>Project saving around R$ 200k (about US$ 40k) a year</li></ul>
       </li>
       <li>
         <div><div class="co"><span lang="pt">Outros projetos</span><span lang="en">Other projects</span></div><div class="area"><span lang="pt">Agro, automação e indústria</span><span lang="en">Agribusiness, automation and industry</span></div></div>
@@ -566,12 +512,77 @@ footer a{color:#e8eee6}
   </div>
 </section>
 
+<section class="band demo" id="demo" aria-labelledby="t-demo">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="t-demo"><span lang="pt">Escreva à mão e o modelo lê</span><span lang="en">Write by hand and the model reads it</span></h2>
+      <p lang="pt">Uma rede neural que treinei do zero roda aqui, no seu navegador, enquanto você desenha. Ela reconhece números, letras maiúsculas e minúsculas e os caracteres do português, como ç, ã e é.</p>
+      <p lang="en">A neural network I trained from scratch runs right here in your browser while you draw. It recognises digits and upper and lower case letters, and in Portuguese mode also ç, ã, é and the other accented letters.</p>
+    </div>
+    <div class="console">
+    <div class="ctop">
+      <p class="how" lang="pt">Use as linhas como num caderno. Em letras que só mudam de tamanho, como c/C, o/O, s/S e x/X, a altura decide a caixa: até a linha tracejada é minúscula, acima dela é maiúscula. Em p, y e j, quem decide é passar da linha de base.</p>
+      <p class="how" lang="en">Use the lines like a notebook. For letters that only change in size, such as c/C, o/O, s/S and x/X, height decides the case: up to the dashed line is lower case, above it is a capital. For p, y and j, dropping below the baseline decides.</p>
+      <div class="tools">
+        <button type="button" id="undo"><span lang="pt">Desfazer traço</span><span lang="en">Undo stroke</span><kbd>Ctrl+Z</kbd></button>
+        <button type="button" id="clear"><span lang="pt">Limpar</span><span lang="en">Clear</span><kbd>Esc</kbd></button>
+        <span class="status" id="mstatus"><span lang="pt">Carregando o modelo…</span><span lang="en">Loading the model…</span></span>
+      </div>
+    </div>
+    <div class="lab">
+      <div class="padcol">
+        <div class="board" id="board" data-a="Quadro de desenho: desenhe um caractere com o mouse ou o dedo|Drawing board: draw a character with your mouse or finger">
+          <div class="gl" style="top:20%"><small lang="pt">topo das maiúsculas</small><small lang="en">capital height</small></div>
+          <div class="gl mid" style="top:46%"><small lang="pt">topo das minúsculas</small><small lang="en">lower case height</small></div>
+          <div class="gl base" style="top:72%"><small lang="pt">linha de base</small><small lang="en">baseline</small></div>
+          <canvas id="ink"></canvas>
+          <div class="hint" id="hint">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 8l10 10L18 40H8V30z"/><path d="M26 12l10 10"/></svg>
+            <strong lang="pt">Desenhe aqui</strong><strong lang="en">Draw here</strong>
+            <span lang="pt">Uma letra ou número por vez, como num caderno</span><span lang="en">One letter or digit at a time, like in a notebook</span>
+          </div>
+          <div class="tip" id="tip" hidden><b id="tipc"></b><span id="tipp"></span></div>
+          <div class="case-note" id="casenote" aria-live="polite" hidden></div>
+        </div>
+      </div>
+      <div class="probs">
+        <div class="verdict empty" id="verdict" aria-live="polite">
+          <span class="big" id="vchar">?</span>
+          <div><strong id="vtext"></strong><small id="vsub"></small></div>
+        </div>
+        <h4><span lang="pt">Números</span><span lang="en">Digits</span></h4><div class="keys k10" id="kd"></div>
+        <h4><span lang="pt">Maiúsculas</span><span lang="en">Upper case</span></h4><div class="keys k13" id="ku"></div>
+        <h4><span lang="pt">Minúsculas</span><span lang="en">Lower case</span></h4><div class="keys k13" id="kl"></div>
+        <h4 lang="pt">Português</h4><div class="keys k12" id="kp" lang="pt"></div>
+        <p class="how" lang="en">Switch the site to Portuguese (PT, top right) and the same model also reads ç, ã, é and the other accented letters.</p>
+      </div>
+    </div>
+    <div class="brain">
+      <h4><span lang="pt">Dentro do modelo, ao vivo</span><span lang="en">Inside the model, live</span></h4>
+      <p lang="pt">Cada quadradinho é um filtro da rede: quanto mais azul, mais ele acendeu. As linhas da direita ligam os neurônios que mais pesaram na resposta.</p>
+      <p lang="en">Each small square is one of the network's filters: the bluer, the more it fired. The lines on the right link the neurons that weighed most in the answer.</p>
+      <div class="bcv"><canvas id="brain" aria-hidden="true"></canvas></div>
+    </div>
+    </div>
+    <div class="mstats" id="mstats">
+      <div><b id="s-acc">—</b><span lang="pt">acerto no teste, 86 classes</span><span lang="en">test accuracy, 62 classes in English</span></div>
+      <div><b id="s-top3">—</b><span lang="pt">acerto entre as 3 primeiras opções</span><span lang="en">correct within the top 3</span></div>
+      <div><b id="s-size">—</b><span lang="pt">modelo int8, 86 classes</span><span lang="en">int8 model: 62 classes in English, 86 in Portuguese</span></div>
+      <div><b id="s-ms">—</b><span lang="pt">por previsão no seu aparelho</span><span lang="en">per prediction on your device</span></div>
+      <div class="mlinks">
+        <a href="https://github.com/marcoantoniobispo/marcoantoniobispo.github.io/blob/main/ml/handwriting_pt.ipynb" target="_blank" rel="noopener"><span lang="pt">Notebook de ponta a ponta</span><span lang="en">End-to-end notebook</span></a>
+        <a href="https://github.com/marcoantoniobispo/marcoantoniobispo.github.io/blob/main/demo/infer.js" target="_blank" rel="noopener"><span lang="pt">Motor de inferência em JS puro</span><span lang="en">Plain JS inference engine</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="estudos" aria-labelledby="t-est">
   <div class="wrap">
     <div class="head">
-      <h2 id="t-est"><span lang="pt">Estudos e desafios</span><span lang="en">Studies and challenges</span></h2>
-      <p lang="pt">Cursos que estudei com código publicado, do cálculo matricial ao deploy em nuvem, e desafios técnicos de seleção.</p>
-      <p lang="en">Courses I studied with published code, from matrix math to cloud deployment, plus technical hiring challenges.</p>
+      <h2 id="t-est"><span lang="pt">Estudos em MLOps e nuvem</span><span lang="en">MLOps and cloud studies</span></h2>
+      <p lang="pt">Cursos com código publicado, focados em MLOps e nuvem. Os demais estão no <a href="https://github.com/MarcoBispo97?tab=repositories" target="_blank" rel="noopener">meu GitHub</a>.</p>
+      <p lang="en">Courses with published code, focused on MLOps and the cloud. The rest are on <a href="https://github.com/MarcoBispo97?tab=repositories" target="_blank" rel="noopener">my GitHub</a>.</p>
     </div>
     <div class="studies" id="studies"></div>
   </div>
@@ -623,16 +634,7 @@ footer a{color:#e8eee6}
     [t('Azure Machine Learning: MLOps', 'Azure Machine Learning: MLOps'), t('Do básico ao avançado', 'Beginner to advanced'), 'Azure_Machine_Learning_-_MLOps_Beginner_to_Advance'],
     [t('CI/CD com Docker e Kubernetes', 'CI/CD with Docker and Kubernetes'), 'Azure Pipelines', 'Azure_Pipelines-CI-CD_Docker_e_Kubernetes_no_Azure_DevOps'],
     [t('CI/CD no Google Cloud', 'CI/CD on Google Cloud'), t('DevOps em GCP', 'DevOps on GCP'), 'Google-Cloud-DevOps---Learn-to-create-CI-CD-pipelines-in-GCP'],
-    [t('MLOps: loggers e pytest', 'MLOps: loggers and pytest'), t('Testes e observabilidade', 'Testing and observability'), 'MLOPS_loggers_and_pytest'],
-    [t('TensorFlow: ML e deep learning', 'TensorFlow: ML and deep learning'), t('Redes neurais com Python', 'Neural networks with Python'), 'TensorFlow_Machine_Learning_e_Deep_Learning_com_Python'],
-    [t('Fundamentos matemáticos de ML', 'Mathematical foundations of ML'), t('Álgebra linear, tensores, autovetores', 'Linear algebra, tensors, eigenvectors'), 'Mathematical-Foundations-of-Machine-Learning'],
-    [t('Álgebra linear para ML', 'Linear algebra for ML'), t('Modelagem com Python', 'Modeling with Python'), 'algebra-Linear-com-Python-para-Machine-Learning-e-Modelagem'],
-    [t('Python limpo e POO', 'Clean Python and OOP'), t('Boas práticas e orientação a objetos', 'Best practices and object orientation'), 'Python-Best-Practices-Learn-to-Write-Clean-Python-Code'],
-    [t('Revisão de machine learning', 'Machine learning review'), t('Algoritmos e validação', 'Algorithms and validation'), 'machine_learning_review'],
-    ['CS50', t('Fundamentos de ciência da computação', 'Computer science fundamentals'), 'cs50'],
-    ['Bees Data Challenge', t('Desafio técnico', 'Technical challenge'), 'Bees-Data-Challenge'],
-    [t('Desafio Datalakers', 'Datalakers challenge'), t('Desafio técnico', 'Technical challenge'), 'desafio_datalakers-'],
-    [t('API com Flask', 'Flask API'), t('Análise de sentimentos', 'Sentiment analysis'), 'API-Flask']
+    [t('MLOps: loggers e pytest', 'MLOps: loggers and pytest'), t('Testes e observabilidade', 'Testing and observability'), 'MLOPS_loggers_and_pytest']
   ];
   document.getElementById('studies').innerHTML = studies.map(([h, s, r]) =>
     `<a href="${gh}${r}" target="_blank" rel="noopener"><strong>${h}</strong><small>${s}</small></a>`).join('');
